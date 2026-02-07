@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Özel Erişim Paneli</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  height:100vh;
+  background:#0a0015;
+  color:#ddd;
+  font-family:Arial, sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+/* LOGIN ORTADA */
+#login-form{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1em;
+}
+h1{color:#ff3366;font-size:2.6rem}
+.info{font-size:1.2rem;max-width:600px}
+
+input{
+  padding:12px;
+  width:280px;
+  font-size:1.1rem;
+  border-radius:6px;
+  border:1px solid #444;
+  background:#111;
+  color:#eee;
+}
+button{
+  padding:14px 50px;
+  font-size:1.2rem;
+  background:#ff3366;
+  color:#fff;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+button:hover{background:#e02e5a}
+
+/* PANEL */
+#main-panel{
+  display:none;
+  width:100%;
+  height:100%;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding-top:80px;
+}
+
+#qr-area{
+  background:#fff;
+  padding:1.5em;
+  border-radius:12px;
+  margin-bottom:3em;
+}
+#status{
+  font-size:2.3rem;
+  color:#00ff9d;
+  margin-bottom:3em;
+}
+#device-box{
+  display:none;
+  background:rgba(0,255,100,0.12);
+  border:1px solid #00ff9d44;
+  padding:2em 3em;
+  border-radius:14px;
+  font-size:1.3rem;
+  min-width:380px;
+}
+
+/* GERİ TUŞU */
+#back-btn{
+  position:absolute;
+  top:20px;
+  left:20px;
+  padding:10px 22px;
+  background:#333;
+  color:#eee;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="login-form">
+  <h1>Hoş geldiniz</h1>
+  <div class="info">
+    Bu site <strong>MEHMET DEMİREL</strong> tarafından yapılmıştır.<br>
+    Sadece <strong>VIP kullanıcılar</strong> içindir.
+  </div>
+  <input id="username" placeholder="Kullanıcı Adı">
+  <input id="password" type="password" placeholder="Şifre">
+  <button onclick="login()">Giriş Yap</button>
+</div>
+
+<div id="main-panel">
+  <button id="back-btn" onclick="logout()">← Geri</button>
+
+  <div id="qr-area"><div id="qrcode"></div></div>
+  <div id="status">QR Kod Okutuluyor...</div>
+
+  <div id="device-box">
+    <strong>Bağlantı Kuruldu</strong><br><br>
+    Cihaz: <span id="dev-name"></span><br>
+    IP: <span id="dev-ip"></span>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function login(){
+  if(username.value && password.value){
+    login-form.style.display='none';
+    main-panel.style.display='flex';
+    startProcess();
+  }
+}
+function logout(){
+  main-panel.style.display='none';
+  login-form.style.display='flex';
+  qr-area.style.display='block';
+  device-box.style.display='none';
+  status.innerHTML='QR Kod Okutuluyor...';
+  username.value='';
+  password.value='';
+}
+function startProcess(){
+  generateQR();
+  setTimeout(()=>{
+    qr-area.style.display='none';
+    status.innerHTML='Bağlantı Aktif';
+    device-box.style.display='block';
+    showDevice();
+  },5000);
+}
+function generateQR(){
+  qrcode.innerHTML='';
+  new QRCode(qrcode,{text:'md-'+Date.now(),width:220,height:220});
+}
+function showDevice(){
+  const d=['iPhone 16 Pro Max','Galaxy S25 Ultra','Pixel 9 Pro XL','Xiaomi 15 Pro'];
+  dev-name.textContent=d[Math.floor(Math.random()*d.length)];
+  dev-ip.textContent=`192.168.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`;
+}
+</script>
+
+</body>
+</html>
